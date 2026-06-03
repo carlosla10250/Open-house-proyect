@@ -1,5 +1,5 @@
 Markdown
-# Proyecto: Asistente Virtual en Consola (Open House 2026)
+# Proyecto: Asistente Virtual en Consola (Java 21)
 
 Este es un proyecto escolar de un asistente virtual interactivo que corre directamente en la terminal. El objetivo principal es aplicar conceptos de programación modular en Java 21, consumo de APIs mediante HTTP y manejo de errores para que la aplicación no se cierre si el usuario ingresa datos incorrectos.
 
@@ -37,12 +37,39 @@ Para ejecutar el proyecto desde la terminal del sistema operativo, hay que abrir
 Este comando compila todos los archivos `.java` al mismo tiempo y genera sus respectivos archivos `.class` respetando el orden de los paquetes:
 
 ```bash
-javac -d . edu/cecade/asistente/config/Configuracion.java edu/cecade/asistente/model/DatosClima.java edu/cecade/asistente/service/*.java edu/cecade/asistente/app/AsistenteVirtual.java Main.java
+javac -d . edu\cecade\asistente\Main.java edu\cecade\asistente\app\*.java edu\cecade\asistente\config\*.java edu\cecade\asistente\model\*.java edu\cecade\asistente\service\*.java
 2. Ejecución:
 Una vez compilado, se levanta la aplicación llamando a la clase Main con su nombre de paquete completo:
 
 Bash
 java edu.cecade.asistente.Main
+🛠️ Solución de problemas comunes (Guía por si da error)
+Si al intentar compilar te aparece el mensaje de error:
+
+error: file not found: edu\cecade\asistente\Main.java
+
+Significa que tu terminal se abrió en la carpeta general del usuario (ej. C:\Users\Carlos Quiñonez>) y no dentro de la carpeta del proyecto. Para solucionarlo, haz cualquiera de estos dos métodos:
+
+Método A (Por comandos en consola):
+Debes usar el comando cd para ingresar secuencialmente a tu proyecto hasta la carpeta src. El flujo correcto en tu pantalla debe verse exactamente así:
+
+DOS
+(c) Microsoft Corporation. Todos los derechos reservados.
+
+C:\Users\Carlos Quiñonez>cd IdeaProjects\open-house-programacion\src
+
+C:\Users\Carlos Quiñonez\IdeaProjects\open-house-programacion\src>javac -d . edu\cecade\asistente\Main.java edu\cecade\asistente\app\*.java edu\cecade\asistente\config\*.java edu\cecade\asistente\model\*.java edu\cecade\asistente\service\*.java
+Una vez que la ruta de la izquierda cambie y muestre ...\open-house-programacion\src>, el comando javac se ejecutará con éxito y podrás lanzar el asistente usando java edu.cecade.asistente.Main.
+
+Método B (Visual desde el explorador de archivos):
+Abre el explorador de archivos de Windows y navega manualmente hasta la carpeta src (IdeaProjects -> open-house-programacion -> src).
+
+Haz clic izquierdo en un espacio vacío de la barra de direcciones de arriba (donde aparece la ruta de carpetas). Todo el texto se seleccionará en azul.
+
+Borra esa ruta, escribe la palabra cmd y presiona la tecla Enter.
+
+Se abrirá una terminal negra nueva configurada automáticamente en el lugar correcto, lista para compilar de inmediato.
+
 Requisitos del sistema
 Tener instalado el JDK 21.
 
