@@ -1,34 +1,44 @@
 package edu.cecade.asistente.service;
 
-import edu.cecade.asistente.config.Configuracion; // Importa la clase con C mayúscula
-import edu.cecade.asistente.model.DatosClima;
+import edu.cecade.asistente.config.Configuracion;
 
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.time.Duration;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.TimeUnit;
 
 public class ServicioClima {
 
-    public DatosClima obtenerClima() throws Exception {
+    public String obtenerClima() throws Exception {
+        ProcessBuilder procesoCurl = new ProcessBuilder(
+                "curl",
+                "-s",
+                "--max-time",
+                "10",
+                Configuracion.Api_clima
+        );
+        procesoCurl.redirectErrorStream(true);
 
-        HttpClient client = HttpClient.newBuilder()
-                .connectTimeout(Duration.ofSeconds(5))
-                .build();
+        Process proceso = procesoCurl.start();
+        byte[] respuestaCruda = proceso.getInputStream().readAllBytes();
 
-        HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(Configuracion.Api_clima)) // Usa la C mayúscula aquí
-                .GET()
-                .build();
-
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
-        if (response.statusCode() == 200) {
-            // Al usar Configuracion (con mayúscula), Java sabe que es la clase y no una carpeta
-            return new DatosClima(Configuracion.Ciudad, response.body().trim());
-        } else {
-            throw new RuntimeException("Código de estado HTTP incorrecto: " + response.statusCode());
+        boolean termino = proceso.waitFor(12, TimeUnit.SECONDS);
+        if (!termino) {
+            proceso.destroyForcibly();
+            throw new RuntimeException("La consulta del clima tardó demasiado.");
         }
+
+        if (proceso.exitValue() != 0 || respuestaCruda.length == 0) {
+            throw new RuntimeException("curl no pudo obtener el clima.");
+        }
+
+        return normalizarSalida(new String(respuestaCruda, StandardCharsets.UTF_8));
+    }
+
+    private String normalizarSalida(String respuesta) {
+        return respuesta
+                .replace("→", "->")
+                .replace("←", "<-")
+                .replace("↑", "^")
+                .replace("↓", "v")
+                .strip();
     }
 }

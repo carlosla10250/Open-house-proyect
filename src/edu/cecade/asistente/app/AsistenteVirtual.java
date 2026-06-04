@@ -1,6 +1,5 @@
 package edu.cecade.asistente.app;
 
-import edu.cecade.asistente.model.DatosClima;
 import edu.cecade.asistente.service.*;
 
 import java.util.ArrayList;
@@ -8,16 +7,16 @@ import java.util.Scanner;
 
 public class AsistenteVirtual {
     private final Scanner scanner;
-    private final calculadora calculadora;
+    private final Calculadora calculadora;
     private final ServicioClima servicioClima;
-    private final GeneradoChistes generadorChistes;
+    private final GeneradorChistes generadorChistes;
     private final ReproductorMusica reproductorMusica;
 
     public AsistenteVirtual() {
         this.scanner = new Scanner(System.in);
-        this.calculadora = new calculadora();
+        this.calculadora = new Calculadora();
         this.servicioClima = new ServicioClima();
-        this.generadorChistes = new GeneradoChistes();
+        this.generadorChistes = new GeneradorChistes();
         this.reproductorMusica = new ReproductorMusica();
     }
 
@@ -100,13 +99,22 @@ public class AsistenteVirtual {
 
     private void ejecutarModuloClima() {
         try {
-
-            DatosClima infoClima = servicioClima.obtenerClima();
-            System.out.println("\nAsistente: El reporte meteorológico en " + infoClima.getCiudad() + " es: " + infoClima.getReporteCompleto());
+            System.out.println();
+            mostrarReporteClima(servicioClima.obtenerClima());
         } catch (Exception e) {
 
             System.out.println("No se pudo consultar el clima en este momento. Verifica tu conexión o intenta más tarde.");
         }
+    }
+
+    private void mostrarReporteClima(String reporteClima) {
+        String linea = "+" + "-".repeat(38) + "+";
+
+        System.out.println(linea);
+        System.out.println("|        CLIMA ACTUAL - WTTR.IN        |");
+        System.out.println(linea);
+        System.out.println(reporteClima);
+        System.out.println(linea);
     }
 
     private void ejecutarModuloMusica() {

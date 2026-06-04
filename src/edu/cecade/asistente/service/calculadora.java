@@ -2,7 +2,7 @@ package edu.cecade.asistente.service;
 
 import java.util.ArrayList;
 
-public class calculadora {
+public class Calculadora {
 
     public double calcular(String operacion, ArrayList<Double> numeros) {
         // Validación: El programa debe pedir al menos dos números antes de calcular
