@@ -29,7 +29,6 @@ public class GeneradorChistes {
         if (chistes.isEmpty()) return "No hay chistes disponibles.";
 
         int indice;
-        // Mejora opcional: Evitar que se repita el mismo chiste de forma consecutiva
         do {
             indice = random.nextInt(chistes.size());
         } while (indice == ultimoIndice && chistes.size() > 1);

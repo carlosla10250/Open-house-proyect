@@ -9,7 +9,7 @@ public class ServicioClima {
 
     public String obtenerClima() throws Exception {
         ProcessBuilder procesoCurl = new ProcessBuilder(
-                "curl",
+                "curl.exe",
                 "-s",
                 "--max-time",
                 "10",
@@ -30,15 +30,6 @@ public class ServicioClima {
             throw new RuntimeException("curl no pudo obtener el clima.");
         }
 
-        return normalizarSalida(new String(respuestaCruda, StandardCharsets.UTF_8));
-    }
-
-    private String normalizarSalida(String respuesta) {
-        return respuesta
-                .replace("→", "->")
-                .replace("←", "<-")
-                .replace("↑", "^")
-                .replace("↓", "v")
-                .strip();
+        return new String(respuestaCruda, StandardCharsets.UTF_8).strip();
     }
 }

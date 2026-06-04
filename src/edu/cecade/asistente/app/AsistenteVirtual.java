@@ -50,7 +50,7 @@ public class AsistenteVirtual {
     private void mostrarMenu() {
         System.out.println("\n-------------------------------------------");
         System.out.println("1. Realizar una operación aritmética");
-        System.out.println("2. Preguntar por el clima");
+        System.out.println("2. Mostrar clima de Escuintla");
         System.out.println("3. Contar un chiste");
         System.out.println("4. Reproducir música");
         System.out.println("5. Salir");
@@ -100,25 +100,15 @@ public class AsistenteVirtual {
     private void ejecutarModuloClima() {
         try {
             System.out.println();
-            mostrarReporteClima(servicioClima.obtenerClima());
+            System.out.println(servicioClima.obtenerClima());
         } catch (Exception e) {
 
             System.out.println("No se pudo consultar el clima en este momento. Verifica tu conexión o intenta más tarde.");
         }
     }
 
-    private void mostrarReporteClima(String reporteClima) {
-        String linea = "+" + "-".repeat(38) + "+";
-
-        System.out.println(linea);
-        System.out.println("|        CLIMA ACTUAL - WTTR.IN        |");
-        System.out.println(linea);
-        System.out.println(reporteClima);
-        System.out.println(linea);
-    }
-
     private void ejecutarModuloMusica() {
-        System.out.print("Asistente: ¿Qué canción quieres escuchar? ");
+        System.out.print(" ¿Qué canción quieres escuchar? ");
         String cancionSolicitada = scanner.nextLine();
         if (cancionSolicitada.isBlank()) {
             System.out.println("No especificaste ninguna canción.");
