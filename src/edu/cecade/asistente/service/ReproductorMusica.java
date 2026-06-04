@@ -6,6 +6,11 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
 public class ReproductorMusica {
+    private final SalidaAsistente salidaAsistente;
+
+    public ReproductorMusica(SalidaAsistente salidaAsistente) {
+        this.salidaAsistente = salidaAsistente;
+    }
 
     public void buscarYReproducir(String queryBusqueda) {
         try {
@@ -13,18 +18,18 @@ public class ReproductorMusica {
             String busquedaCodificada = URLEncoder.encode(queryBusqueda, StandardCharsets.UTF_8);
             String urlFinal = "https://www.youtube.com/results?search_query=" + busquedaCodificada;
 
-            System.out.println("Asistente: Abriendo YouTube con tu búsqueda...");
+            salidaAsistente.decir("Asistente: Abriendo YouTube con tu búsqueda...");
 
 
             if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE)) {
                 Desktop.getDesktop().browse(URI.create(urlFinal));
             } else {
 
-                System.out.println("No se pudo abrir el navegador automáticamente.");
-                System.out.println("Abre este enlace manualmente: " + urlFinal);
+                salidaAsistente.decir("Asistente: No se pudo abrir el navegador automáticamente.");
+                salidaAsistente.decir("Asistente: Abre este enlace manualmente: " + urlFinal);
             }
         } catch (Exception e) {
-            System.out.println("Ocurrió un error inesperado al procesar el enlace de música.");
+            salidaAsistente.decir("Asistente: Ocurrió un error inesperado al procesar el enlace de música.");
         }
     }
 }

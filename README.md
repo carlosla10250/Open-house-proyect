@@ -1,76 +1,114 @@
-Markdown
 # Proyecto: Asistente Virtual en Consola (Java 21)
 
-Este es un proyecto escolar de un asistente virtual interactivo que corre directamente en la terminal. El objetivo principal es aplicar conceptos de programación modular en Java 21, consumo de APIs mediante HTTP y manejo de errores para que la aplicación no se cierre si el usuario ingresa datos incorrectos.
+Este es un proyecto escolar de un asistente virtual interactivo que corre directamente en la terminal. El objetivo principal es aplicar conceptos de programación modular en Java 21, consumo de APIs mediante HTTP, manejo de errores y salida por voz para que el asistente pueda responder tanto por texto como por audio.
 
 ## Funcionalidades implementadas
 
-El programa cumple con todos los requerimientos de la guía de la siguiente manera:
-
-1. **Saludo y Menú interactivo:** Al iniciar da la bienvenida y muestra un menú que se repite en bucle hasta que el usuario elige explícitamente la opción de salir.
-2. **Entrada flexible:** El menú entiende tanto el número de la opción (ej. `2`) como palabras clave en texto (ej. `clima`), ignorando mayúsculas y espacios innecesarios.
-3. **Calculadora con historial:** Permite ingresar varios números uno tras otro guardándolos en un `ArrayList`. Realiza la operación de forma secuencial y tiene una validación para evitar el error de división entre cero.
-4. **Consulta de Clima (API externa):** Conecta a internet usando `HttpClient` nativo para traer el clima actual de Escuintla, Guatemala, a través del servicio gratuito `wttr.in`. No requiere tokens ni configuraciones complejas.
-5. **Chistes de programación:** Devuelve chistes aleatorios usando la clase `Random`. Cuenta con una lógica de control para que no te salga el mismo chiste dos veces seguidas.
-6. **Búsqueda de música:** Pide el nombre de una canción, procesa el texto para que sea una URL válida (`URLEncoder`) y abre de forma automática el navegador web con los resultados en YouTube.
-7. **Control de excepciones:** Todo el programa está protegido con bloques `try-catch` para capturar errores típicos (como meter letras en lugar de números en la calculadora o fallas si te quedas sin internet).
-
----
+1. **Saludo y menú interactivo:** Al iniciar da la bienvenida y muestra un menú que se repite en bucle hasta que el usuario elige explícitamente la opción de salir.
+2. **Entrada flexible:** El menú entiende tanto el número de la opción, por ejemplo `2`, como palabras clave en texto, por ejemplo `clima`, ignorando mayúsculas y espacios innecesarios.
+3. **Calculadora con historial:** Permite ingresar varios números uno tras otro guardándolos en un `ArrayList`. Realiza la operación de forma secuencial y valida la división entre cero.
+4. **Consulta de clima:** Conecta a internet usando `curl.exe` para traer el clima actual de Escuintla, Guatemala, a través del servicio gratuito `wttr.in`. No requiere tokens ni configuraciones complejas.
+5. **Resumen climático por voz:** El reporte completo se muestra en consola, pero el TTS lee únicamente la temperatura actual, sensación térmica y probabilidad de lluvia.
+6. **Chistes de programación:** Devuelve chistes aleatorios usando la clase `Random`. Incluye control para evitar repetir el mismo chiste dos veces seguidas.
+7. **Búsqueda de música:** Pide el nombre de una canción, procesa el texto para que sea una URL válida con `URLEncoder` y abre automáticamente el navegador web con resultados de YouTube.
+8. **Text-to-Speech (TTS):** Las respuestas del asistente se leen en voz alta usando el sintetizador de voz de Windows mediante PowerShell y `System.Speech`.
+9. **Control de excepciones:** El programa usa bloques `try-catch` para capturar errores típicos, como entradas inválidas, fallas de internet o problemas al abrir el navegador.
 
 ## Estructura de carpetas y paquetes
 
 El código se organizó dividiendo las responsabilidades en paquetes dentro de la carpeta `src`:
 
-* `edu.cecade.asistente.Main.java`: Es el archivo principal que arranca todo el programa.
-* `edu.cecade.asistente.app.AsistenteVirtual.java`: Contiene la lógica del menú, los bucles y la lectura de datos por teclado.
-* `edu.cecade.asistente.config.Configuracion.java`: Guarda variables fijas como la ciudad por defecto y la dirección de la API.
-* `edu.cecade.asistente.model.DatosClima.java`: Es una clase molde simple (modelo) para ordenar la información que regresa la API del clima.
-* `edu.cecade.asistente.service.*`: Subcarpeta con las clases que resuelven las tareas pesadas (`Calculadora.java`, `ServicioClima.java`, `GeneradorChistes.java` y `ReproductorMusica.java`).
-
----
+* `edu.cecade.asistente.Main.java`: Archivo principal que arranca el programa.
+* `edu.cecade.asistente.app.AsistenteVirtual.java`: Contiene la lógica del menú, los bucles, la lectura de datos y la conexión con el TTS.
+* `edu.cecade.asistente.config.Configuracion.java`: Guarda direcciones fijas como las URLs de clima.
+* `edu.cecade.asistente.model.DatosClima.java`: Clase modelo para ordenar datos climáticos si se requiere extender el proyecto.
+* `edu.cecade.asistente.service.Calculadora.java`: Resuelve las operaciones aritméticas.
+* `edu.cecade.asistente.service.ServicioClima.java`: Consulta `wttr.in` y prepara el resumen climático para voz.
+* `edu.cecade.asistente.service.GeneradorChistes.java`: Administra los chistes aleatorios.
+* `edu.cecade.asistente.service.ReproductorMusica.java`: Abre búsquedas de YouTube en el navegador.
+* `edu.cecade.asistente.service.SintetizadorVoz.java`: Reproduce las respuestas del asistente usando TTS en Windows.
 
 ## Cómo compilar y correr el programa
 
-Para ejecutar el proyecto desde la terminal del sistema operativo, hay que abrir la consola dentro de la carpeta `src/` y escribir los siguientes comandos:
+Para ejecutar el proyecto desde la terminal, abre la consola dentro de la carpeta `src/` y escribe los siguientes comandos.
 
-### 1. Compilación:
-Este comando compila todos los archivos `.java` al mismo tiempo y genera sus respectivos archivos `.class` respetando el orden de los paquetes:
+### 1. Compilación
 
 ```bash
 javac -d . edu\cecade\asistente\Main.java edu\cecade\asistente\app\*.java edu\cecade\asistente\config\*.java edu\cecade\asistente\model\*.java edu\cecade\asistente\service\*.java
-2. Ejecución:
-Una vez compilado, se levanta la aplicación llamando a la clase Main con su nombre de paquete completo:
+```
 
-Bash
+### 2. Ejecución
+
+```bash
 java edu.cecade.asistente.Main
-🛠️ Solución de problemas comunes (Guía por si da error)
-Si al intentar compilar te aparece el mensaje de error:
+```
 
-error: file not found: edu\cecade\asistente\Main.java
+## Requisitos del sistema
 
-Significa que tu terminal se abrió en la carpeta general del usuario (ej. C:\Users\Carlos Quiñonez>) y no dentro de la carpeta del proyecto. Para solucionarlo, haz cualquiera de estos dos métodos:
+* Tener instalado el JDK 21.
+* Usar Windows para que funcione el TTS actual, porque `SintetizadorVoz` usa `powershell.exe` y `System.Speech`.
+* Tener PowerShell disponible en el sistema.
+* Tener conexión a internet para el módulo de clima y para abrir YouTube.
+* Tener instalada al menos una voz en español en Windows para que las respuestas se escuchen en español.
 
-Método A (Por comandos en consola):
-Debes usar el comando cd para ingresar secuencialmente a tu proyecto hasta la carpeta src. El flujo correcto en tu pantalla debe verse exactamente así:
+## Cómo instalar una voz en español para TTS en Windows
 
-DOS
-(c) Microsoft Corporation. Todos los derechos reservados.
+El programa intenta seleccionar una voz en español en este orden: `es-GT`, `es-MX`, `es-ES` y `es-US`. Si Windows no tiene ninguna voz compatible instalada, puede usar una voz predeterminada en otro idioma.
 
-C:\Users\Carlos Quiñonez>cd IdeaProjects\open-house-programacion\src
+### Método recomendado desde Configuración
 
-C:\Users\Carlos Quiñonez\IdeaProjects\open-house-programacion\src>javac -d . edu\cecade\asistente\Main.java edu\cecade\asistente\app\*.java edu\cecade\asistente\config\*.java edu\cecade\asistente\model\*.java edu\cecade\asistente\service\*.java
-Una vez que la ruta de la izquierda cambie y muestre ...\open-house-programacion\src>, el comando javac se ejecutará con éxito y podrás lanzar el asistente usando java edu.cecade.asistente.Main.
+1. Abre **Configuración** de Windows.
+2. Entra a **Hora e idioma**.
+3. Entra a **Idioma y región**.
+4. Agrega un idioma español, por ejemplo **Español (México)** o **Español (España)**.
+5. Al agregarlo, entra en sus opciones y asegúrate de instalar el componente de **Voz** o **Speech** si aparece disponible.
+6. Luego entra a **Accesibilidad**.
+7. Abre **Narrador** o **Voz** según tu versión de Windows.
+8. Verifica que exista una voz en español disponible.
+9. Cierra y vuelve a abrir la terminal antes de ejecutar el asistente.
 
-Método B (Visual desde el explorador de archivos):
-Abre el explorador de archivos de Windows y navega manualmente hasta la carpeta src (IdeaProjects -> open-house-programacion -> src).
+### Verificar voces instaladas con PowerShell
 
-Haz clic izquierdo en un espacio vacío de la barra de direcciones de arriba (donde aparece la ruta de carpetas). Todo el texto se seleccionará en azul.
+Puedes revisar qué voces reconoce `System.Speech` con este comando:
 
-Borra esa ruta, escribe la palabra cmd y presiona la tecla Enter.
+```powershell
+Add-Type -AssemblyName System.Speech
+$s = New-Object System.Speech.Synthesis.SpeechSynthesizer
+$s.GetInstalledVoices() | ForEach-Object { $_.VoiceInfo.Name + " - " + $_.VoiceInfo.Culture.Name }
+$s.Dispose()
+```
 
-Se abrirá una terminal negra nueva configurada automáticamente en el lugar correcto, lista para compilar de inmediato.
+Si el resultado muestra una cultura que empieza con `es-`, por ejemplo `es-MX` o `es-ES`, el asistente debería poder usarla.
 
-Requisitos del sistema
-Tener instalado el JDK 21.
+## Solución de problemas comunes
 
-Conexión a internet activa (necesaria para que funcione el módulo del clima y la apertura de YouTube).
+### Error: `file not found: edu\cecade\asistente\Main.java`
+
+Este error significa que la terminal no está ubicada dentro de la carpeta `src/`. Entra primero a la carpeta del proyecto y luego a `src`.
+
+Ejemplo:
+
+```cmd
+cd "C:\Users\Pablo\OneDrive\Documentos\CECADE\OpenHouse 2026\Open-house-proyect\src"
+javac -d . edu\cecade\asistente\Main.java edu\cecade\asistente\app\*.java edu\cecade\asistente\config\*.java edu\cecade\asistente\model\*.java edu\cecade\asistente\service\*.java
+java edu.cecade.asistente.Main
+```
+
+### El asistente no habla
+
+* Confirma que estás ejecutando el programa en Windows.
+* Confirma que PowerShell funciona desde la terminal.
+* Verifica que haya una voz instalada con el comando de PowerShell mostrado arriba.
+* Revisa que el volumen del sistema no esté silenciado.
+* Si no hay voz en español instalada, instala un paquete de idioma español desde Configuración de Windows.
+
+### El asistente habla en inglés u otro idioma
+
+Esto normalmente significa que Windows no tiene una voz `es-*` instalada para `System.Speech`. Instala una voz en español desde Configuración de Windows y vuelve a abrir la terminal.
+
+### El clima no carga
+
+* Verifica la conexión a internet.
+* Confirma que `curl.exe` está disponible ejecutando `curl.exe --version`.
+* Intenta de nuevo más tarde si `wttr.in` no responde.

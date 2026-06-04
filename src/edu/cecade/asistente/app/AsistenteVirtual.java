@@ -11,19 +11,23 @@ public class AsistenteVirtual {
     private final ServicioClima servicioClima;
     private final GeneradorChistes generadorChistes;
     private final ReproductorMusica reproductorMusica;
+    private final SintetizadorVoz sintetizadorVoz;
+    private final SalidaAsistente salidaAsistente;
 
     public AsistenteVirtual() {
         this.scanner = new Scanner(System.in);
         this.calculadora = new Calculadora();
         this.servicioClima = new ServicioClima();
         this.generadorChistes = new GeneradorChistes();
-        this.reproductorMusica = new ReproductorMusica();
+        this.sintetizadorVoz = new SintetizadorVoz();
+        this.salidaAsistente = new SalidaAsistente(sintetizadorVoz);
+        this.reproductorMusica = new ReproductorMusica(salidaAsistente);
     }
 
     public void iniciarFlujoPrincipal() {
 
-        System.out.println("Hola, soy tu asistente virtual.");
-        System.out.println("¿En qué puedo ayudarte?");
+        decir("Asistente: Hola, soy tu asistente virtual.");
+        decir("Asistente: ¿En qué puedo ayudarte?");
 
         boolean salir = false;
 
@@ -36,13 +40,13 @@ public class AsistenteVirtual {
             switch (entradaUsuario) {
                 case "1", "operacion", "aritmética" -> ejecutarModuloCalculadora();
                 case "2", "clima" -> ejecutarModuloClima();
-                case "3", "chiste" -> System.out.println("\nAsistente: " + generadorChistes.obtenerChisteAleatorio());
+                case "3", "chiste" -> decir("\nAsistente: " + generadorChistes.obtenerChisteAleatorio());
                 case "4", "música", "musica" -> ejecutarModuloMusica();
                 case "5", "salir" -> {
-                    System.out.println("\nGracias por usar el asistente virtual. Hasta luego."); // RF-09
+                    decir("\nAsistente: Gracias por usar el asistente virtual. Hasta luego."); // RF-09
                     salir = true;
                 }
-                default -> System.out.println("Opción inválida. Intenta de nuevo.");
+                default -> decir("Asistente: Opción inválida. Intenta de nuevo.");
             }
         }
     }
@@ -63,7 +67,7 @@ public class AsistenteVirtual {
 
         if (!operacion.equals("suma") && !operacion.equals("resta") &&
                 !operacion.equals("multiplicacion") && !operacion.equals("division")) {
-            System.out.println("Operación aritmética no reconocida.");
+            decir("Asistente: Operación aritmética no reconocida.");
             return;
         }
 
@@ -78,7 +82,7 @@ public class AsistenteVirtual {
                 listaNumeros.add(num);
             } catch (NumberFormatException e) {
 
-                System.out.println("Eso no es un número válido. Intenta de nuevo.");
+                decir("Asistente: Eso no es un número válido. Intenta de nuevo.");
                 continue;
             }
 
@@ -91,19 +95,26 @@ public class AsistenteVirtual {
 
         try {
             double resultado = calculadora.calcular(operacion, listaNumeros);
-            System.out.println("Resultado: " + resultado);
+            decir("Asistente: Resultado: " + resultado);
         } catch (IllegalArgumentException | ArithmeticException ex) {
-            System.out.println(ex.getMessage());
+            decir("Asistente: " + ex.getMessage());
         }
     }
 
     private void ejecutarModuloClima() {
         try {
             System.out.println();
-            System.out.println(servicioClima.obtenerClima());
+            String reporteCompleto = servicioClima.obtenerClima();
+            String resumenVoz;
+            try {
+                resumenVoz = servicioClima.obtenerResumenClimaParaVoz();
+            } catch (Exception e) {
+                resumenVoz = "El reporte climático está disponible en pantalla, pero no pude preparar el resumen de voz.";
+            }
+            decir("Asistente: " + reporteCompleto, "Asistente: " + resumenVoz);
         } catch (Exception e) {
 
-            System.out.println("No se pudo consultar el clima en este momento. Verifica tu conexión o intenta más tarde.");
+            decir("Asistente: No se pudo consultar el clima en este momento. Verifica tu conexión o intenta más tarde.");
         }
     }
 
@@ -111,9 +122,17 @@ public class AsistenteVirtual {
         System.out.print(" ¿Qué canción quieres escuchar? ");
         String cancionSolicitada = scanner.nextLine();
         if (cancionSolicitada.isBlank()) {
-            System.out.println("No especificaste ninguna canción.");
+            decir("Asistente: No especificaste ninguna canción.");
             return;
         }
         reproductorMusica.buscarYReproducir(cancionSolicitada);
+    }
+
+    private void decir(String mensaje) {
+        salidaAsistente.decir(mensaje);
+    }
+
+    private void decir(String mensajeConsola, String mensajeVoz) {
+        salidaAsistente.decir(mensajeConsola, mensajeVoz);
     }
 }
